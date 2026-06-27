@@ -38,7 +38,9 @@
   const rowRefs: Record<number, HTMLTableRowElement> = {};
 
   function cellFor(anchor: number, ccy: Currency | null): string {
-    return formatDk(dkkMonthlyTo(anchor, ccy, period));
+    const value = dkkMonthlyTo(anchor, ccy, period);
+    const roundTo = ccy !== null && period !== 'hourly' ? 1000 : 1;
+    return formatDk(value, roundTo);
   }
 
   function jump(): void {
