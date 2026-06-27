@@ -1,6 +1,6 @@
 <script lang="ts">
   import { RATES, RATES_AS_OF, type Currency } from '$lib/rates';
-  import { HOURS_PER_YEAR, LADDER_MAX, LADDER_MIN, PERIODS, type Period } from '$lib/constants';
+  import { HOURS_PER_YEAR, LADDER_MAX, LADDER_MIN, LADDER_STEP, PERIODS, type Period } from '$lib/constants';
   import { LADDER } from '$lib/ladder';
   import { parseInput, dkkMonthlyTo } from '$lib/convert';
   import { formatDk } from '$lib/format';
@@ -54,8 +54,9 @@
   }
 
   function closestAnchor(value: number): number {
-    const idx = Math.round((value - LADDER[0]) / 1000);
-    return LADDER[Math.max(0, Math.min(LADDER.length - 1, idx))];
+    const idx = Math.round((value - LADDER_MIN) / LADDER_STEP);
+    const clamped = Math.max(0, Math.min(LADDER.length - 1, idx));
+    return LADDER_MIN + clamped * LADDER_STEP;
   }
 
   function onInputKeydown(event: KeyboardEvent): void {
@@ -74,9 +75,10 @@
   <title>Salaree</title>
 </svelte:head>
 
-<div class="flex h-[100dvh] flex-col">
-  <div class="flex-1 overflow-y-auto">
-    <table class="w-full text-right">
+<div class="min-h-[100dvh] lg:h-[100dvh] bg-[#0b0f14] flex justify-center items-stretch lg:items-center lg:py-6">
+  <div class="w-full lg:max-w-md flex flex-col h-[100dvh] lg:h-[calc(100dvh-3rem)] lg:rounded-xl lg:border lg:border-white/10 lg:shadow-2xl lg:overflow-hidden">
+    <div class="flex-1 overflow-y-auto no-scrollbar">
+      <table class="w-full text-right">
       <thead class="sticky-thead">
         <tr class="text-base">
           <th scope="col" class="px-2 py-3 text-left font-semibold uppercase tracking-wide">DKK</th>
@@ -109,8 +111,8 @@
   </div>
 
   <div class="sticky-bottom text-slate-200">
-    <div class="mx-auto max-w-md px-4 py-3 space-y-2">
-      <div class="flex items-baseline gap-2">
+      <div class="mx-auto max-w-md px-4 py-3 space-y-2">
+        <div class="flex items-baseline gap-2">
         <input
           type="text"
           inputmode="decimal"
@@ -141,6 +143,7 @@
       <p class="text-xs text-slate-500">
         Indicative rates as of {RATES_AS_OF} · Full-time DK (37h × 52 − 5w vacation): {HOURS_PER_YEAR}h/yr
       </p>
+      </div>
     </div>
   </div>
 </div>
