@@ -1,4 +1,4 @@
-# Salaree — Design Document
+# Salarum — Design Document
 
 A small PWA for quick salary reference when job listings ask for expected
 salary. You type your monthly DKK anchor; the app shows equivalently-valued
@@ -257,7 +257,7 @@ export function formatDk(value: number | null): string; // "45.000" or "–"
 ## 6. PWA specifics
 
 - `manifest.webmanifest` includes:
-  - `name`, `short_name`: "Salaree"
+  - `name`, `short_name`: "Salarum"
   - `theme_color`: `#C8102E`
   - `background_color`: `#C8102E`
   - `display`: `standalone`

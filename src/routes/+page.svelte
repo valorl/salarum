@@ -72,7 +72,7 @@
 </script>
 
 <svelte:head>
-  <title>Salaree</title>
+  <title>Salarum</title>
 </svelte:head>
 
 <div class="min-h-[100dvh] lg:h-[100dvh] bg-[#0b0f14] flex justify-center items-stretch lg:items-center lg:py-6">

@@ -10,8 +10,8 @@ export default defineConfig({
     SvelteKitPWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'Salaree',
-        short_name: 'Salaree',
+        name: 'Salarum',
+        short_name: 'Salarum',
         theme_color: '#0b0f14',
         background_color: '#0b0f14',
         display: 'standalone',

@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "salaree",
+      "name": "salarum",
       "devDependencies": {
         "@sveltejs/adapter-cloudflare": "^4.7.0",
         "@sveltejs/kit": "^2.8.0",
